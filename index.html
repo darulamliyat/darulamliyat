@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ur" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -11,7 +11,7 @@
     http-equiv="Content-Security-Policy"
     content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://*.supabase.co;"
   />
-  <title>Darul Amliyat — Student Access Admin</title>
+  <title>دارالعملیات — اسٹوڈنٹ ایکسیس ایڈمن</title>
   <style>
     :root {
       --bg: #080d19;
@@ -180,6 +180,39 @@
     }
     th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; }
     .actions-cell { display: flex; gap: 6px; flex-wrap: wrap; }
+    .header-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      direction: ltr;
+      background: #0f172a;
+      border: 1.5px solid rgba(16, 185, 129, 0.6);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.14);
+    }
+    .lang-opt {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      border-radius: 999px;
+      padding: 7px 14px;
+      min-height: 36px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lang-opt.active {
+      background: var(--emerald);
+      color: #032218;
+    }
+    .ltr-isolate { direction: ltr; unicode-bidi: isolate; }
+    [dir="rtl"] body {
+      font-family: 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', Tahoma, system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+    }
+    [dir="rtl"] th, [dir="rtl"] td { text-align: right; }
     .status-msg { margin-top: 10px; font-size: 13px; min-height: 18px; }
     .hidden { display: none !important; }
     .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
@@ -210,6 +243,7 @@
         text-align: right;
         word-break: break-word;
       }
+      [dir="rtl"] tbody td { text-align: left; }
       tbody td:last-child {
         border-bottom: none;
         padding-top: 10px;
@@ -225,6 +259,7 @@
         text-align: left;
         flex-shrink: 0;
       }
+      [dir="rtl"] tbody td::before { text-align: right; }
       tbody td:last-child::before { display: none; }
       .actions-cell { display: flex; flex-direction: column; gap: 8px; width: 100%; }
       .actions-cell .btn { width: 100%; }
@@ -235,26 +270,32 @@
   <div class="container">
     <div class="header">
       <div>
-        <h1>Darul Amliyat — Student Access Admin</h1>
-        <div class="sub">Generate Student Purchase Approval Codes, Free-Forever Student Passes &amp; manage devices.</div>
+        <h1 data-i18n="title">Darul Amliyat — Student Access Admin</h1>
+        <div class="sub" data-i18n="subtitle">Generate Student Purchase Approval Codes, Free-Forever Student Passes &amp; manage devices.</div>
       </div>
-      <button id="logoutBtn" type="button" class="btn btn-ghost hidden">Lock Panel</button>
+      <div class="header-actions">
+        <div id="langSwitch" class="lang-switch notranslate" role="group" aria-label="Language" translate="no">
+          <button id="langUrBtn" type="button" class="lang-opt active" data-lang="ur" aria-pressed="true">اردو</button>
+          <button id="langEnBtn" type="button" class="lang-opt" data-lang="en" aria-pressed="false">English</button>
+        </div>
+        <button id="logoutBtn" type="button" class="btn btn-ghost hidden" data-i18n="signOut">سائن آؤٹ کریں</button>
+      </div>
     </div>
 
     <!-- LOGIN CARD -->
     <div id="loginCard" class="card">
       <form id="loginForm" autocomplete="on">
         <div>
-          <label for="adminSecret">Admin Password (ADMIN_PANEL_SECRET)</label>
-          <input id="adminSecret" type="password" autocomplete="current-password" placeholder="Enter your admin password" />
+          <label for="adminSecret" data-i18n="adminPasswordLabel">Admin Password (ADMIN_PANEL_SECRET)</label>
+          <input id="adminSecret" type="password" dir="ltr" autocomplete="current-password" placeholder="Enter your admin password" data-i18n-placeholder="adminPasswordPlaceholder" />
         </div>
         <details class="server-settings">
-          <summary>Server Settings (Pre-configured)</summary>
-          <label for="supabaseUrl">Supabase Project URL</label>
-          <input id="supabaseUrl" type="url" placeholder="https://your-ref.supabase.co" />
+          <summary data-i18n="serverSettings">Server Settings (Pre-configured)</summary>
+          <label for="supabaseUrl" data-i18n="supabaseUrlLabel">Supabase Project URL</label>
+          <input id="supabaseUrl" type="url" dir="ltr" class="notranslate" translate="no" placeholder="https://your-ref.supabase.co" />
         </details>
         <div style="margin-top: 14px; display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
-          <button id="loginBtn" type="submit" class="btn btn-primary" style="min-width:140px;">Sign In</button>
+          <button id="loginBtn" type="submit" class="btn btn-primary" style="min-width:140px;" data-i18n="signIn">Sign In</button>
           <span id="loginStatus" class="status-msg" style="margin:0;"></span>
         </div>
       </form>
@@ -264,89 +305,89 @@
     <div id="dashboard" class="hidden">
       <div class="stats-grid">
         <div class="stat-card">
-          <div class="stat-label">Active Codes</div>
-          <div id="statActiveCodes" class="stat-value">0</div>
+          <div class="stat-label" data-i18n="statActiveCodes">Active Codes</div>
+          <div id="statActiveCodes" class="stat-value ltr-isolate">0</div>
         </div>
         <div class="stat-card">
-          <div class="stat-label">Total Redemptions</div>
-          <div id="statTotalUses" class="stat-value">0</div>
+          <div class="stat-label" data-i18n="statTotalUses">Total Redemptions</div>
+          <div id="statTotalUses" class="stat-value ltr-isolate">0</div>
         </div>
         <div class="stat-card">
-          <div class="stat-label">Approved Devices</div>
-          <div id="statApprovedDevices" class="stat-value">0</div>
+          <div class="stat-label" data-i18n="statApprovedDevices">Approved Devices</div>
+          <div id="statApprovedDevices" class="stat-value ltr-isolate">0</div>
         </div>
         <div class="stat-card">
-          <div class="stat-label">Active Passes</div>
-          <div id="statActivePasses" class="stat-value">0</div>
+          <div class="stat-label" data-i18n="statActivePasses">Active Passes</div>
+          <div id="statActivePasses" class="stat-value ltr-isolate">0</div>
         </div>
       </div>
 
       <div class="card">
-        <h2 style="margin:0 0 12px; font-size:17px;">Generate Student Code</h2>
+        <h2 style="margin:0 0 12px; font-size:17px;" data-i18n="generateHeading">Generate Student Code</h2>
         <div class="grid">
           <div>
-            <label for="codeType">Code Type</label>
+            <label for="codeType" data-i18n="codeTypeLabel">Code Type</label>
             <select id="codeType">
-              <option value="pay_gate">Student Purchase Approval (Unlock 1M/6M/12M Plans)</option>
-              <option value="free_forever">Free Forever Student Pass (No Payment Needed)</option>
-              <option value="timed_free">Timed Free Access (N Days)</option>
+              <option value="pay_gate" data-i18n="typePayGate">Student Purchase Approval (Unlock 1M/6M/12M Plans)</option>
+              <option value="free_forever" data-i18n="typeFreeForever">Free Forever Student Pass (No Payment Needed)</option>
+              <option value="timed_free" data-i18n="typeTimedFree">Timed Free Access (N Days)</option>
             </select>
           </div>
           <div>
-            <label for="studentLabel">Student Name / Batch Note (Optional)</label>
-            <input id="studentLabel" type="text" placeholder="e.g. Tariq Mahmood - Batch 5" />
+            <label for="studentLabel" data-i18n="studentNoteLabel">Student Name / Batch Note (Optional)</label>
+            <input id="studentLabel" type="text" placeholder="e.g. Tariq Mahmood - Batch 5" data-i18n-placeholder="studentNotePlaceholder" />
           </div>
           <div>
-            <label for="maxUses">Max Devices Allowed</label>
-            <input id="maxUses" type="number" min="1" max="1000" value="1" />
+            <label for="maxUses" data-i18n="maxUsesLabel">Max Devices Allowed</label>
+            <input id="maxUses" type="number" dir="ltr" min="1" max="1000" value="1" />
           </div>
           <div id="durationDaysWrap" class="hidden">
-            <label for="durationDays">Access Duration (Days)</label>
-            <input id="durationDays" type="number" min="1" max="3650" value="30" />
+            <label for="durationDays" data-i18n="durationLabel">Access Duration (Days)</label>
+            <input id="durationDays" type="number" dir="ltr" min="1" max="3650" value="30" />
           </div>
           <div>
-            <label for="customCode">Custom Code (Leave blank for random)</label>
-            <input id="customCode" type="text" placeholder="e.g. DA-STUDENT-01" />
+            <label for="customCode" data-i18n="customCodeLabel">Custom Code (Leave blank for random)</label>
+            <input id="customCode" type="text" dir="ltr" class="notranslate" translate="no" placeholder="e.g. DA-STUDENT-01" data-i18n-placeholder="customCodePlaceholder" />
           </div>
         </div>
         <div style="margin-top:14px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
-          <button id="createBtn" type="button" class="btn btn-primary">Generate Code</button>
-          <button id="refreshBtn" type="button" class="btn btn-ghost">Refresh Lists</button>
+          <button id="createBtn" type="button" class="btn btn-primary" data-i18n="generateBtn">Generate Code</button>
+          <button id="refreshBtn" type="button" class="btn btn-ghost" data-i18n="refreshBtn">Refresh Lists</button>
           <span id="actionStatus" class="status-msg" style="margin:0;"></span>
         </div>
 
         <div id="generatedBox" class="generated-box hidden">
           <div>
-            <div style="font-size:11px; color:#a7f3d0; font-weight:700; text-transform:uppercase;">Generated Code</div>
-            <div id="generatedCodeText" class="code-text"></div>
+            <div style="font-size:11px; color:#a7f3d0; font-weight:700; text-transform:uppercase;" data-i18n="generatedCodeLabel">Generated Code</div>
+            <div id="generatedCodeText" class="code-text ltr-isolate notranslate" translate="no"></div>
           </div>
           <div class="generated-actions">
-            <button id="copyGeneratedBtn" type="button" class="btn btn-amber">Copy Code</button>
-            <a id="shareWhatsappBtn" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a>
+            <button id="copyGeneratedBtn" type="button" class="btn btn-amber" data-i18n="copyCode">Copy Code</button>
+            <a id="shareWhatsappBtn" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer" data-i18n="shareWhatsapp">Share on WhatsApp</a>
           </div>
         </div>
       </div>
 
       <div class="tabs">
-        <button id="tabCodesBtn" type="button" class="btn btn-primary">Student Codes</button>
-        <button id="tabDevicesBtn" type="button" class="btn btn-ghost">Student Devices</button>
+        <button id="tabCodesBtn" type="button" class="btn btn-primary" data-i18n="tabCodes">Student Codes</button>
+        <button id="tabDevicesBtn" type="button" class="btn btn-ghost" data-i18n="tabDevices">Student Devices</button>
       </div>
 
       <div id="codesSection" class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-          <h2 style="margin:0; font-size:17px;">Issued Codes</h2>
-          <input id="codeSearch" class="search-input" type="search" placeholder="Search code or student name..." />
+          <h2 style="margin:0; font-size:17px;" data-i18n="issuedCodesHeading">Issued Codes</h2>
+          <input id="codeSearch" class="search-input" type="search" placeholder="Search code or student name..." data-i18n-placeholder="codeSearchPlaceholder" />
         </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Code</th>
-                <th>Type</th>
-                <th>Student / Note</th>
-                <th>Uses</th>
-                <th>Status</th>
-                <th>Action</th>
+                <th data-i18n="colCode">Code</th>
+                <th data-i18n="colType">Type</th>
+                <th data-i18n="colStudent">Student / Note</th>
+                <th data-i18n="colUses">Uses</th>
+                <th data-i18n="colStatus">Status</th>
+                <th data-i18n="colAction">Action</th>
               </tr>
             </thead>
             <tbody id="codesBody"></tbody>
@@ -356,19 +397,19 @@
 
       <div id="devicesSection" class="card hidden">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-          <h2 style="margin:0; font-size:17px;">Registered Devices</h2>
-          <input id="deviceSearch" class="search-input" type="search" placeholder="Search device ID or code..." />
+          <h2 style="margin:0; font-size:17px;" data-i18n="registeredDevicesHeading">Registered Devices</h2>
+          <input id="deviceSearch" class="search-input" type="search" placeholder="Search device ID or code..." data-i18n-placeholder="deviceSearchPlaceholder" />
         </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Device ID</th>
-                <th>Status</th>
-                <th>Source / Code</th>
-                <th>Purchase Approved</th>
-                <th>Last Seen</th>
-                <th>Actions</th>
+                <th data-i18n="colDeviceId">Device ID</th>
+                <th data-i18n="colStatus">Status</th>
+                <th data-i18n="colSource">Source / Code</th>
+                <th data-i18n="colApproved">Purchase Approved</th>
+                <th data-i18n="colLastSeen">Last Seen</th>
+                <th data-i18n="colActions">Actions</th>
               </tr>
             </thead>
             <tbody id="devicesBody"></tbody>
@@ -382,13 +423,201 @@
     const DEFAULT_SUPABASE_URL = 'https://dfgtjydollljhijgtunq.supabase.co';
     const URL_KEY = 'da_admin_supabase_url';
     const SECRET_KEY = 'da_admin_secret_session';
+    const LANG_KEY = 'da_admin_lang';
+    const I18N = {
+      en: {
+        pageTitle: 'Darul Amliyat — Student Access Admin',
+        title: 'Darul Amliyat — Student Access Admin',
+        subtitle: 'Generate Student Purchase Approval Codes, Free-Forever Student Passes & manage devices.',
+        signOut: 'Sign Out',
+        adminPasswordLabel: 'Admin Password (ADMIN_PANEL_SECRET)',
+        adminPasswordPlaceholder: 'Enter your admin password',
+        serverSettings: 'Server Settings (Pre-configured)',
+        supabaseUrlLabel: 'Supabase Project URL',
+        signIn: 'Sign In',
+        statActiveCodes: 'Active Codes',
+        statTotalUses: 'Total Redemptions',
+        statApprovedDevices: 'Approved Devices',
+        statActivePasses: 'Active Passes',
+        generateHeading: 'Generate Student Code',
+        codeTypeLabel: 'Code Type',
+        typePayGate: 'Student Purchase Approval (Unlock 1M/6M/12M Plans)',
+        typeFreeForever: 'Free Forever Student Pass (No Payment Needed)',
+        typeTimedFree: 'Timed Free Access (N Days)',
+        studentNoteLabel: 'Student Name / Batch Note (Optional)',
+        studentNotePlaceholder: 'e.g. Tariq Mahmood - Batch 5',
+        maxUsesLabel: 'Max Devices Allowed',
+        durationLabel: 'Access Duration (Days)',
+        customCodeLabel: 'Custom Code (Leave blank for random)',
+        customCodePlaceholder: 'e.g. DA-STUDENT-01',
+        generateBtn: 'Generate Code',
+        refreshBtn: 'Refresh Lists',
+        generatedCodeLabel: 'Generated Code',
+        copyCode: 'Copy Code',
+        shareWhatsapp: 'Share on WhatsApp',
+        tabCodes: 'Student Codes',
+        tabDevices: 'Student Devices',
+        issuedCodesHeading: 'Issued Codes',
+        codeSearchPlaceholder: 'Search code or student name...',
+        colCode: 'Code',
+        colType: 'Type',
+        colStudent: 'Student / Note',
+        colUses: 'Uses',
+        colStatus: 'Status',
+        colAction: 'Action',
+        registeredDevicesHeading: 'Registered Devices',
+        deviceSearchPlaceholder: 'Search device ID or code...',
+        colDeviceId: 'Device ID',
+        colSource: 'Source / Code',
+        colApproved: 'Purchase Approved',
+        colLastSeen: 'Last Seen',
+        colActions: 'Actions',
+        connecting: 'Connecting...',
+        loading: 'Loading...',
+        generating: 'Generating...',
+        codeCreated: 'Code created!',
+        missingCredentials: 'Enter Supabase URL and Admin Password.',
+        copiedPrefix: 'Copied ',
+        confirmDisableCode: 'Disable this code and revoke access on all linked devices?',
+        confirmRevokeDevice: 'Revoke access for device ',
+        badgeFreeForever: 'Free Forever',
+        badgeTimedFreeSuffix: 'd Free',
+        badgePayGate: 'Purchase Gate',
+        badgeActive: 'Active',
+        badgeDisabled: 'Disabled',
+        btnDisableRevoke: 'Disable & Revoke',
+        btnReenable: 'Re-enable',
+        noCodes: 'No student codes found.',
+        statusRevoked: 'revoked',
+        statusFree: 'free',
+        statusStudent: 'student',
+        statusPaid: 'paid',
+        yes: 'Yes',
+        no: 'No',
+        btnFreeForever: 'Free Forever',
+        btnApprovePay: 'Approve Pay',
+        btnRevoke: 'Revoke',
+        noDevices: 'No devices found.',
+      },
+      ur: {
+        pageTitle: 'دارالعملیات — اسٹوڈنٹ ایکسیس ایڈمن',
+        title: 'دارالعملیات — اسٹوڈنٹ ایکسیس ایڈمن',
+        subtitle: 'اسٹوڈنٹ خریداری منظوری کوڈز، ہمیشہ مفت اسٹوڈنٹ پاسز بنائیں اور ڈیوائسز کا انتظام کریں۔',
+        signOut: 'سائن آؤٹ کریں',
+        adminPasswordLabel: 'ایڈمن پاس ورڈ (ADMIN_PANEL_SECRET)',
+        adminPasswordPlaceholder: 'اپنا ایڈمن پاس ورڈ درج کریں',
+        serverSettings: 'سرور سیٹنگز (پہلے سے ترتیب شدہ)',
+        supabaseUrlLabel: 'Supabase پروجیکٹ URL',
+        signIn: 'سائن ان کریں',
+        statActiveCodes: 'فعال کوڈز',
+        statTotalUses: 'کل استعمال',
+        statApprovedDevices: 'منظور شدہ ڈیوائسز',
+        statActivePasses: 'فعال پاسز',
+        generateHeading: 'نیا اسٹوڈنٹ کوڈ بنائیں',
+        codeTypeLabel: 'کوڈ کی قسم',
+        typePayGate: 'اسٹوڈنٹ خریداری منظوری (1M/6M/12M پلانز کھولیں)',
+        typeFreeForever: 'ہمیشہ کے لیے مفت اسٹوڈنٹ پاس (ادائیگی کے بغیر)',
+        typeTimedFree: 'محدود مدت کی مفت رسائی (دنوں کے حساب سے)',
+        studentNoteLabel: 'طالب علم کا نام / بیچ نوٹ (اختیاری)',
+        studentNotePlaceholder: 'مثلاً طارق محمود - بیچ 5',
+        maxUsesLabel: 'زیادہ سے زیادہ ڈیوائسز',
+        durationLabel: 'رسائی کی مدت (دن)',
+        customCodeLabel: 'اپنی مرضی کا کوڈ (خودکار کوڈ کے لیے خالی چھوڑیں)',
+        customCodePlaceholder: 'مثلاً DA-STUDENT-01',
+        generateBtn: 'کوڈ بنائیں',
+        refreshBtn: 'فہرست تازہ کریں',
+        generatedCodeLabel: 'تیار کردہ کوڈ',
+        copyCode: 'کوڈ کاپی کریں',
+        shareWhatsapp: 'واٹس ایپ پر شیئر کریں',
+        tabCodes: 'اسٹوڈنٹ کوڈز',
+        tabDevices: 'اسٹوڈنٹ ڈیوائسز',
+        issuedCodesHeading: 'جاری کردہ کوڈز',
+        codeSearchPlaceholder: 'کوڈ یا طالب علم کا نام تلاش کریں...',
+        colCode: 'کوڈ',
+        colType: 'قسم',
+        colStudent: 'طالب علم / نوٹ',
+        colUses: 'استعمال',
+        colStatus: 'حالت',
+        colAction: 'عمل',
+        registeredDevicesHeading: 'رجسٹرڈ ڈیوائسز',
+        deviceSearchPlaceholder: 'ڈیوائس آئی ڈی یا کوڈ تلاش کریں...',
+        colDeviceId: 'ڈیوائس آئی ڈی',
+        colSource: 'ذریعہ / کوڈ',
+        colApproved: 'خریداری منظور',
+        colLastSeen: 'آخری سرگرمی',
+        colActions: 'اقدامات',
+        connecting: 'رابطہ ہو رہا ہے...',
+        loading: 'لوڈ ہو رہا ہے...',
+        generating: 'کوڈ بنایا جا رہا ہے...',
+        codeCreated: 'کوڈ بن گیا!',
+        missingCredentials: 'Supabase URL اور ایڈمن پاس ورڈ درج کریں۔',
+        copiedPrefix: 'کاپی ہو گیا: ',
+        confirmDisableCode: 'کیا آپ اس کوڈ کو بند کر کے تمام منسلک ڈیوائسز کی رسائی ختم کرنا چاہتے ہیں؟',
+        confirmRevokeDevice: 'کیا آپ اس ڈیوائس کی رسائی ختم کرنا چاہتے ہیں: ',
+        badgeFreeForever: 'ہمیشہ مفت',
+        badgeTimedFreeSuffix: ' دن مفت',
+        badgePayGate: 'خریداری منظوری',
+        badgeActive: 'فعال',
+        badgeDisabled: 'غیر فعال',
+        btnDisableRevoke: 'بند کریں اور منسوخ کریں',
+        btnReenable: 'دوبارہ فعال کریں',
+        noCodes: 'کوئی اسٹوڈنٹ کوڈ نہیں ملا۔',
+        statusRevoked: 'منسوخ',
+        statusFree: 'مفت',
+        statusStudent: 'اسٹوڈنٹ',
+        statusPaid: 'ادائیگی شدہ',
+        yes: 'ہاں',
+        no: 'نہیں',
+        btnFreeForever: 'ہمیشہ مفت',
+        btnApprovePay: 'ادائیگی منظور کریں',
+        btnRevoke: 'منسوخ کریں',
+        noDevices: 'کوئی ڈیوائس نہیں ملی۔',
+      },
+    };
+    let currentLang = localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'ur';
     let state = { codes: [], devices: [] };
     let activeTab = 'codes';
     let searchTimer = null;
 
     function $(id) { return document.getElementById(id); }
+    function t(key) { return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key; }
+
+    function applyLanguage() {
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ur' ? 'rtl' : 'ltr';
+      document.title = t('pageTitle');
+      const isUr = currentLang === 'ur';
+      $('langUrBtn').classList.toggle('active', isUr);
+      $('langEnBtn').classList.toggle('active', !isUr);
+      $('langUrBtn').setAttribute('aria-pressed', String(isUr));
+      $('langEnBtn').setAttribute('aria-pressed', String(!isUr));
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        el.textContent = t(el.dataset.i18n);
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        el.placeholder = t(el.dataset.i18nPlaceholder);
+      });
+      updateWhatsappLink($('generatedCodeText').textContent);
+      renderCodes();
+      renderDevices();
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang === 'en' ? 'en' : 'ur';
+      localStorage.setItem(LANG_KEY, currentLang);
+      applyLanguage();
+    }
+
+    function updateWhatsappLink(generated) {
+      if (!generated) return;
+      const text = currentLang === 'ur'
+        ? `السلام علیکم،\nدارالعملیات کے لیے آپ کا اسٹوڈنٹ کوڈ:\n*${generated}*\n\nایپ کھول کر اسٹوڈنٹ کوڈ باکس میں یہ کوڈ درج کریں اور اپلائی (Apply) پر کلک کریں۔`
+        : `Assalamu Alaikum,\nYour Darul Amliyat Student Code is: *${generated}*\n\nOpen the Darul Amliyat app, enter this code in the Student Code box, and tap Apply.`;
+      $('shareWhatsappBtn').href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+    }
 
     window.addEventListener('DOMContentLoaded', () => {
+      applyLanguage();
       const savedUrl = localStorage.getItem(URL_KEY) || DEFAULT_SUPABASE_URL;
       const savedSecret = sessionStorage.getItem(SECRET_KEY) || '';
       $('supabaseUrl').value = savedUrl;
@@ -397,6 +626,10 @@
         connectAdmin(true);
       }
 
+      $('langSwitch').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-lang]');
+        if (btn) setLanguage(btn.dataset.lang);
+      });
       $('loginForm').addEventListener('submit', (e) => {
         e.preventDefault();
         connectAdmin(false);
@@ -418,7 +651,7 @@
         if (!btn) return;
         const id = btn.dataset.id;
         const isActive = btn.dataset.nextActive === 'true';
-        if (!isActive && !window.confirm('Disable this code and revoke access on all linked devices?')) {
+        if (!isActive && !window.confirm(t('confirmDisableCode'))) {
           return;
         }
         toggleCode(id, isActive);
@@ -429,7 +662,7 @@
         if (!btn) return;
         const deviceId = btn.dataset.deviceId;
         const mode = btn.dataset.mode;
-        if (mode === 'revoke' && !window.confirm(`Revoke access for device ${deviceId}?`)) {
+        if (mode === 'revoke' && !window.confirm(`${t('confirmRevokeDevice')}${deviceId}?`)) {
           return;
         }
         updateDevice(deviceId, mode);
@@ -451,8 +684,8 @@
     }
 
     function onCodeTypeChange() {
-      const t = $('codeType').value;
-      $('durationDaysWrap').classList.toggle('hidden', t !== 'timed_free');
+      const tVal = $('codeType').value;
+      $('durationDaysWrap').classList.toggle('hidden', tVal !== 'timed_free');
     }
 
     function switchTab(tab) {
@@ -467,7 +700,7 @@
     async function callAdmin(payload) {
       const baseUrl = ($('supabaseUrl').value.trim() || DEFAULT_SUPABASE_URL).replace(/\/+$/, '');
       const secret = $('adminSecret').value.trim();
-      if (!baseUrl || !secret) throw new Error('Enter Supabase URL and Admin Password.');
+      if (!baseUrl || !secret) throw new Error(t('missingCredentials'));
 
       const res = await fetch(`${baseUrl}/functions/v1/admin-codes`, {
         method: 'POST',
@@ -486,7 +719,7 @@
       const status = $('loginStatus');
       if (!silent) {
         status.style.color = '#94a3b8';
-        status.textContent = 'Connecting...';
+        status.textContent = t('connecting');
       }
       try {
         await callAdmin({ action: 'ping' });
@@ -515,7 +748,7 @@
     async function loadData(search = '') {
       const status = $('actionStatus');
       status.style.color = '#94a3b8';
-      status.textContent = 'Loading...';
+      status.textContent = t('loading');
       try {
         const data = await callAdmin({ action: 'list', search });
         state.codes = data.codes || [];
@@ -551,7 +784,7 @@
       const btn = $('createBtn');
       btn.disabled = true;
       status.style.color = '#94a3b8';
-      status.textContent = 'Generating...';
+      status.textContent = t('generating');
       try {
         const codeType = $('codeType').value;
         const payload = {
@@ -566,16 +799,13 @@
         if (res.code?.code) {
           const generated = res.code.code;
           $('generatedCodeText').textContent = generated;
-          const waMsg = encodeURIComponent(
-            `Assalamu Alaikum,\nYour Darul Amliyat Student Code is: *${generated}*\n\nOpen the Darul Amliyat app, enter this code in the Student Code box, and tap Apply.`,
-          );
-          $('shareWhatsappBtn').href = `https://wa.me/?text=${waMsg}`;
+          updateWhatsappLink(generated);
           $('generatedBox').classList.remove('hidden');
           $('customCode').value = '';
           $('studentLabel').value = '';
         }
         status.style.color = '#6ee7b7';
-        status.textContent = 'Code created!';
+        status.textContent = t('codeCreated');
         await loadData(getActiveSearchQuery());
       } catch (err) {
         status.style.color = '#fca5a5';
@@ -606,7 +836,7 @@
         document.body.removeChild(ta);
       }
       $('actionStatus').style.color = '#6ee7b7';
-      $('actionStatus').textContent = `Copied ${code}`;
+      $('actionStatus').textContent = `${t('copiedPrefix')}${code}`;
     }
 
     async function toggleCode(id, isActive) {
@@ -640,30 +870,30 @@
       );
       $('codesBody').innerHTML = rows.map((c) => {
         const typeBadge = c.code_type === 'free_forever'
-          ? '<span class="badge b-emerald">Free Forever</span>'
+          ? `<span class="badge b-emerald">${esc(t('badgeFreeForever'))}</span>`
           : c.code_type === 'timed_free'
-            ? `<span class="badge b-indigo">${c.duration_days || 30}d Free</span>`
-            : '<span class="badge b-amber">Purchase Gate</span>';
+            ? `<span class="badge b-indigo">${esc(c.duration_days || 30)}${esc(t('badgeTimedFreeSuffix'))}</span>`
+            : `<span class="badge b-amber">${esc(t('badgePayGate'))}</span>`;
         const statusBadge = c.is_active
-          ? '<span class="badge b-emerald">Active</span>'
-          : '<span class="badge b-rose">Disabled</span>';
+          ? `<span class="badge b-emerald">${esc(t('badgeActive'))}</span>`
+          : `<span class="badge b-rose">${esc(t('badgeDisabled'))}</span>`;
         return `
           <tr>
-            <td data-label="Code"><strong>${esc(c.code)}</strong></td>
-            <td data-label="Type">${typeBadge}</td>
-            <td data-label="Student">${esc(c.student_label || '—')}</td>
-            <td data-label="Uses">${esc(c.uses_count)} / ${esc(c.max_uses)}</td>
-            <td data-label="Status">${statusBadge}</td>
+            <td data-label="${esc(t('colCode'))}"><strong class="ltr-isolate notranslate" translate="no">${esc(c.code)}</strong></td>
+            <td data-label="${esc(t('colType'))}">${typeBadge}</td>
+            <td data-label="${esc(t('colStudent'))}">${esc(c.student_label || '—')}</td>
+            <td data-label="${esc(t('colUses'))}" class="ltr-isolate">${esc(c.uses_count)} / ${esc(c.max_uses)}</td>
+            <td data-label="${esc(t('colStatus'))}">${statusBadge}</td>
             <td>
               <div class="actions-cell">
                 ${c.is_active
-                  ? `<button type="button" class="btn btn-danger" data-action="toggle_code" data-id="${esc(c.id)}" data-next-active="false">Disable &amp; Revoke</button>`
-                  : `<button type="button" class="btn btn-ghost" data-action="toggle_code" data-id="${esc(c.id)}" data-next-active="true">Re-enable</button>`}
+                  ? `<button type="button" class="btn btn-danger" data-action="toggle_code" data-id="${esc(c.id)}" data-next-active="false">${esc(t('btnDisableRevoke'))}</button>`
+                  : `<button type="button" class="btn btn-ghost" data-action="toggle_code" data-id="${esc(c.id)}" data-next-active="true">${esc(t('btnReenable'))}</button>`}
               </div>
             </td>
           </tr>
         `;
-      }).join('') || '<tr><td colspan="6" style="color:#94a3b8;">No student codes found.</td></tr>';
+      }).join('') || `<tr><td colspan="6" style="color:#94a3b8;">${esc(t('noCodes'))}</td></tr>`;
     }
 
     function renderDevices() {
@@ -672,29 +902,36 @@
         !q || d.device_id.toLowerCase().includes(q) || (d.student_code || '').toLowerCase().includes(q)
       );
       $('devicesBody').innerHTML = rows.map((d) => {
+        const statusLabel = d.entitlement_status === 'student'
+          ? t('statusStudent')
+          : d.entitlement_status === 'paid'
+            ? t('statusPaid')
+            : d.entitlement_status === 'revoked'
+              ? t('statusRevoked')
+              : t('statusFree');
         const st = d.entitlement_status === 'student' || d.entitlement_status === 'paid'
-          ? `<span class="badge b-emerald">${esc(d.entitlement_status)}</span>`
+          ? `<span class="badge b-emerald">${esc(statusLabel)}</span>`
           : d.entitlement_status === 'revoked'
-            ? '<span class="badge b-rose">revoked</span>'
-            : '<span class="badge b-indigo">free</span>';
+            ? `<span class="badge b-rose">${esc(statusLabel)}</span>`
+            : `<span class="badge b-indigo">${esc(statusLabel)}</span>`;
         const seen = d.last_seen_at ? new Date(d.last_seen_at).toLocaleString() : '—';
         return `
           <tr>
-            <td data-label="Device ID" style="font-family:monospace; font-size:12px;">${esc(d.device_id)}</td>
-            <td data-label="Status">${st}</td>
-            <td data-label="Source">${esc(d.entitlement_source)}${d.student_code ? ` (${esc(d.student_code)})` : ''}</td>
-            <td data-label="Approved">${d.is_purchase_approved ? '<span class="badge b-emerald">Yes</span>' : '<span class="badge b-rose">No</span>'}</td>
-            <td data-label="Last Seen" style="font-size:12px; color:#94a3b8;">${esc(seen)}</td>
+            <td data-label="${esc(t('colDeviceId'))}" class="ltr-isolate notranslate" translate="no" style="font-family:monospace; font-size:12px;">${esc(d.device_id)}</td>
+            <td data-label="${esc(t('colStatus'))}">${st}</td>
+            <td data-label="${esc(t('colSource'))}" class="ltr-isolate notranslate" translate="no">${esc(d.entitlement_source)}${d.student_code ? ` (${esc(d.student_code)})` : ''}</td>
+            <td data-label="${esc(t('colApproved'))}">${d.is_purchase_approved ? `<span class="badge b-emerald">${esc(t('yes'))}</span>` : `<span class="badge b-rose">${esc(t('no'))}</span>`}</td>
+            <td data-label="${esc(t('colLastSeen'))}" class="ltr-isolate" style="font-size:12px; color:#94a3b8;">${esc(seen)}</td>
             <td>
               <div class="actions-cell">
-                <button type="button" class="btn btn-primary" data-action="update_device" data-device-id="${esc(d.device_id)}" data-mode="free_forever">Free Forever</button>
-                <button type="button" class="btn btn-amber" data-action="update_device" data-device-id="${esc(d.device_id)}" data-mode="approve_purchase">Approve Pay</button>
-                <button type="button" class="btn btn-danger" data-action="update_device" data-device-id="${esc(d.device_id)}" data-mode="revoke">Revoke</button>
+                <button type="button" class="btn btn-primary" data-action="update_device" data-device-id="${esc(d.device_id)}" data-mode="free_forever">${esc(t('btnFreeForever'))}</button>
+                <button type="button" class="btn btn-amber" data-action="update_device" data-device-id="${esc(d.device_id)}" data-mode="approve_purchase">${esc(t('btnApprovePay'))}</button>
+                <button type="button" class="btn btn-danger" data-action="update_device" data-device-id="${esc(d.device_id)}" data-mode="revoke">${esc(t('btnRevoke'))}</button>
               </div>
             </td>
           </tr>
         `;
-      }).join('') || '<tr><td colspan="6" style="color:#94a3b8;">No devices found.</td></tr>';
+      }).join('') || `<tr><td colspan="6" style="color:#94a3b8;">${esc(t('noDevices'))}</td></tr>`;
     }
   </script>
 </body>
