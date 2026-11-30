@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#080d19" />
   <meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://*.supabase.co;"
+    content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://dfgtjydollljhijgtunq.supabase.co;"
   />
   <title>دارالعملیات — اسٹوڈنٹ ایکسیس ایڈمن</title>
   <style>
@@ -254,8 +254,8 @@
   <div class="container">
     <div class="header">
       <div>
-        <h1 data-i18n="title">Darul Amliyat — Student Access Admin</h1>
-        <div class="sub" data-i18n="subtitle">Generate Student Purchase Approval Codes, Free-Forever Student Passes &amp; manage devices.</div>
+        <h1 data-i18n="title">دارالعملیات — اسٹوڈنٹ ایکسیس ایڈمن</h1>
+        <div class="sub" data-i18n="subtitle">اسٹوڈنٹ خریداری منظوری کوڈز، ہمیشہ مفت اسٹوڈنٹ پاسز بنائیں اور ڈیوائسز کا انتظام کریں۔</div>
       </div>
       <div class="header-actions">
         <div id="langSwitch" class="lang-switch notranslate" role="group" aria-label="Language" translate="no">
@@ -270,11 +270,11 @@
     <div id="loginCard" class="card">
       <form id="loginForm" autocomplete="on">
         <div>
-          <label for="adminSecret" data-i18n="adminPasswordLabel">Admin Password (ADMIN_PANEL_SECRET)</label>
-          <input id="adminSecret" type="password" dir="ltr" autocomplete="current-password" placeholder="Enter your admin password" data-i18n-placeholder="adminPasswordPlaceholder" />
+          <label for="adminSecret" data-i18n="adminPasswordLabel">ایڈمن پاس ورڈ</label>
+          <input id="adminSecret" type="password" dir="ltr" autocomplete="current-password" placeholder="اپنا ایڈمن پاس ورڈ درج کریں" data-i18n-placeholder="adminPasswordPlaceholder" />
         </div>
         <div style="margin-top: 14px; display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
-          <button id="loginBtn" type="submit" class="btn btn-primary" style="min-width:140px;" data-i18n="signIn">Sign In</button>
+          <button id="loginBtn" type="submit" class="btn btn-primary" style="min-width:140px;" data-i18n="signIn">سائن ان کریں</button>
           <span id="loginStatus" class="status-msg" style="margin:0;"></span>
         </div>
       </form>
@@ -408,7 +408,7 @@
         title: 'Darul Amliyat — Student Access Admin',
         subtitle: 'Generate Student Purchase Approval Codes, Free-Forever Student Passes & manage devices.',
         signOut: 'Sign Out',
-        adminPasswordLabel: 'Admin Password (ADMIN_PANEL_SECRET)',
+        adminPasswordLabel: 'Admin Password',
         adminPasswordPlaceholder: 'Enter your admin password',
         signIn: 'Sign In',
         statActiveCodes: 'Active Codes',
@@ -419,7 +419,7 @@
         codeTypeLabel: 'Code Type',
         typePayGate: 'Student Purchase Approval (Unlock 1M/6M/12M Plans)',
         typeFreeForever: 'Free Forever Student Pass (No Payment Needed)',
-        typeTimedFree: 'Timed Free Access (N Days)',
+        typeTimedFree: 'Timed Free Access (Custom Days)',
         studentNoteLabel: 'Student Name / Batch Note (Optional)',
         studentNotePlaceholder: 'e.g. Tariq Mahmood - Batch 5',
         maxUsesLabel: 'Max Devices Allowed',
@@ -456,9 +456,15 @@
         copiedPrefix: 'Copied ',
         confirmDisableCode: 'Disable this code and revoke access on all linked devices?',
         confirmRevokeDevice: 'Revoke access for device ',
+        confirmFreeForeverDevice: 'Grant permanent free access to device ',
+        questionMark: '?',
+        errUnauthorized: 'Incorrect password. Please try again.',
+        errLockedOut: 'Too many failed attempts. Try again in 15 minutes.',
+        errDuplicateCode: 'This code already exists.',
+        errInvalidCode: 'Custom code must be at least 4 letters or numbers.',
         badgeFreeForever: 'Free Forever',
         badgeTimedFreeSuffix: 'd Free',
-        badgePayGate: 'Purchase Gate',
+        badgePayGate: 'Purchase Approval',
         badgeActive: 'Active',
         badgeDisabled: 'Disabled',
         btnDisableRevoke: 'Disable & Revoke',
@@ -468,6 +474,10 @@
         statusFree: 'free',
         statusStudent: 'student',
         statusPaid: 'paid',
+        sourceStudentCode: 'Student Code',
+        sourcePlayBilling: 'Google Play',
+        sourceWhitelist: 'Admin Grant',
+        sourceNone: 'None',
         yes: 'Yes',
         no: 'No',
         btnFreeForever: 'Free Forever',
@@ -480,7 +490,7 @@
         title: 'دارالعملیات — اسٹوڈنٹ ایکسیس ایڈمن',
         subtitle: 'اسٹوڈنٹ خریداری منظوری کوڈز، ہمیشہ مفت اسٹوڈنٹ پاسز بنائیں اور ڈیوائسز کا انتظام کریں۔',
         signOut: 'سائن آؤٹ کریں',
-        adminPasswordLabel: 'ایڈمن پاس ورڈ (ADMIN_PANEL_SECRET)',
+        adminPasswordLabel: 'ایڈمن پاس ورڈ',
         adminPasswordPlaceholder: 'اپنا ایڈمن پاس ورڈ درج کریں',
         signIn: 'سائن ان کریں',
         statActiveCodes: 'فعال کوڈز',
@@ -489,7 +499,7 @@
         statActivePasses: 'فعال پاسز',
         generateHeading: 'نیا اسٹوڈنٹ کوڈ بنائیں',
         codeTypeLabel: 'کوڈ کی قسم',
-        typePayGate: 'اسٹوڈنٹ خریداری منظوری (1M/6M/12M پلانز کھولیں)',
+        typePayGate: 'اسٹوڈنٹ خریداری منظوری (1، 6 اور 12 ماہ کے پلانز کھولیں)',
         typeFreeForever: 'ہمیشہ کے لیے مفت اسٹوڈنٹ پاس (ادائیگی کے بغیر)',
         typeTimedFree: 'محدود مدت کی مفت رسائی (دنوں کے حساب سے)',
         studentNoteLabel: 'طالب علم کا نام / بیچ نوٹ (اختیاری)',
@@ -528,6 +538,12 @@
         copiedPrefix: 'کاپی ہو گیا: ',
         confirmDisableCode: 'کیا آپ اس کوڈ کو بند کر کے تمام منسلک ڈیوائسز کی رسائی ختم کرنا چاہتے ہیں؟',
         confirmRevokeDevice: 'کیا آپ اس ڈیوائس کی رسائی ختم کرنا چاہتے ہیں: ',
+        confirmFreeForeverDevice: 'کیا آپ اس ڈیوائس کو ہمیشہ کے لیے مفت رسائی دینا چاہتے ہیں: ',
+        questionMark: '؟',
+        errUnauthorized: 'غلط پاس ورڈ۔ دوبارہ کوشش کریں۔',
+        errLockedOut: 'بہت زیادہ غلط کوششیں۔ 15 منٹ بعد دوبارہ کوشش کریں۔',
+        errDuplicateCode: 'یہ کوڈ پہلے سے موجود ہے۔',
+        errInvalidCode: 'اپنی مرضی کا کوڈ کم از کم 4 حروف یا نمبروں پر مشتمل ہونا چاہیے۔',
         badgeFreeForever: 'ہمیشہ مفت',
         badgeTimedFreeSuffix: ' دن مفت',
         badgePayGate: 'خریداری منظوری',
@@ -540,6 +556,10 @@
         statusFree: 'مفت',
         statusStudent: 'اسٹوڈنٹ',
         statusPaid: 'ادائیگی شدہ',
+        sourceStudentCode: 'اسٹوڈنٹ کوڈ',
+        sourcePlayBilling: 'گوگل پلے',
+        sourceWhitelist: 'ایڈمن پاس',
+        sourceNone: 'کوئی نہیں',
         yes: 'ہاں',
         no: 'نہیں',
         btnFreeForever: 'ہمیشہ مفت',
@@ -585,13 +605,14 @@
     function updateWhatsappLink(generated) {
       if (!generated) return;
       const text = currentLang === 'ur'
-        ? `السلام علیکم،\nدارالعملیات کے لیے آپ کا اسٹوڈنٹ کوڈ:\n*${generated}*\n\nایپ کھول کر اسٹوڈنٹ کوڈ باکس میں یہ کوڈ درج کریں اور اپلائی (Apply) پر کلک کریں۔`
+        ? `السلام علیکم،\nدارالعملیات کے لیے آپ کا اسٹوڈنٹ کوڈ:\n*${generated}*\n\nایپ کھول کر اسٹوڈنٹ کوڈ باکس میں یہ کوڈ درج کریں اور "تصدیق" پر کلک کریں۔`
         : `Assalamu Alaikum,\nYour Darul Amliyat Student Code is: *${generated}*\n\nOpen the Darul Amliyat app, enter this code in the Student Code box, and tap Apply.`;
       $('shareWhatsappBtn').href = `https://wa.me/?text=${encodeURIComponent(text)}`;
     }
 
+    applyLanguage();
+
     window.addEventListener('DOMContentLoaded', () => {
-      applyLanguage();
       const savedSecret = sessionStorage.getItem(SECRET_KEY) || '';
       if (savedSecret) {
         $('adminSecret').value = savedSecret;
@@ -634,7 +655,10 @@
         if (!btn) return;
         const deviceId = btn.dataset.deviceId;
         const mode = btn.dataset.mode;
-        if (mode === 'revoke' && !window.confirm(`${t('confirmRevokeDevice')}${deviceId}?`)) {
+        if (mode === 'revoke' && !window.confirm(`${t('confirmRevokeDevice')}${deviceId}${t('questionMark')}`)) {
+          return;
+        }
+        if (mode === 'free_forever' && !window.confirm(`${t('confirmFreeForeverDevice')}${deviceId}${t('questionMark')}`)) {
           return;
         }
         updateDevice(deviceId, mode);
@@ -669,6 +693,15 @@
       $('tabDevicesBtn').className = !showCodes ? 'btn btn-primary' : 'btn btn-ghost';
     }
 
+    function formatAdminError(status, rawMsg) {
+      const msg = String(rawMsg || '');
+      if (status === 401 || /^unauthorized$/i.test(msg)) return t('errUnauthorized');
+      if (status === 429 || /too many failed/i.test(msg)) return t('errLockedOut');
+      if (/duplicate key|unique constraint|already exists/i.test(msg)) return t('errDuplicateCode');
+      if (/4-64 valid characters/i.test(msg)) return t('errInvalidCode');
+      return msg || `Request failed (${status})`;
+    }
+
     async function callAdmin(payload) {
       const secret = $('adminSecret').value.trim();
       if (!secret) throw new Error(t('missingCredentials'));
@@ -682,7 +715,7 @@
         body: JSON.stringify(payload),
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
+      if (!res.ok) throw new Error(formatAdminError(res.status, data.error));
       return data;
     }
 
@@ -708,7 +741,20 @@
 
     function logout() {
       sessionStorage.removeItem(SECRET_KEY);
+      state = { codes: [], devices: [] };
       $('adminSecret').value = '';
+      $('codeSearch').value = '';
+      $('deviceSearch').value = '';
+      $('generatedCodeText').textContent = '';
+      $('generatedBox').classList.add('hidden');
+      $('shareWhatsappBtn').removeAttribute('href');
+      $('actionStatus').textContent = '';
+      $('statActiveCodes').textContent = '0';
+      $('statTotalUses').textContent = '0';
+      $('statApprovedDevices').textContent = '0';
+      $('statActivePasses').textContent = '0';
+      $('codesBody').innerHTML = '';
+      $('devicesBody').innerHTML = '';
       $('dashboard').classList.add('hidden');
       $('logoutBtn').classList.add('hidden');
       $('loginCard').classList.remove('hidden');
@@ -883,12 +929,19 @@
           : d.entitlement_status === 'revoked'
             ? `<span class="badge b-rose">${esc(statusLabel)}</span>`
             : `<span class="badge b-indigo">${esc(statusLabel)}</span>`;
+        const sourceMap = {
+          student_code: t('sourceStudentCode'),
+          play_billing: t('sourcePlayBilling'),
+          whitelist: t('sourceWhitelist'),
+          none: t('sourceNone'),
+        };
+        const sourceLabel = sourceMap[d.entitlement_source] || d.entitlement_source || t('sourceNone');
         const seen = d.last_seen_at ? new Date(d.last_seen_at).toLocaleString() : '—';
         return `
           <tr>
             <td data-label="${esc(t('colDeviceId'))}" class="ltr-isolate notranslate" translate="no" style="font-family:monospace; font-size:12px;">${esc(d.device_id)}</td>
             <td data-label="${esc(t('colStatus'))}">${st}</td>
-            <td data-label="${esc(t('colSource'))}" class="ltr-isolate notranslate" translate="no">${esc(d.entitlement_source)}${d.student_code ? ` (${esc(d.student_code)})` : ''}</td>
+            <td data-label="${esc(t('colSource'))}">${esc(sourceLabel)}${d.student_code ? ` <span class="ltr-isolate notranslate" translate="no">(${esc(d.student_code)})</span>` : ''}</td>
             <td data-label="${esc(t('colApproved'))}">${d.is_purchase_approved ? `<span class="badge b-emerald">${esc(t('yes'))}</span>` : `<span class="badge b-rose">${esc(t('no'))}</span>`}</td>
             <td data-label="${esc(t('colLastSeen'))}" class="ltr-isolate" style="font-size:12px; color:#94a3b8;">${esc(seen)}</td>
             <td>
