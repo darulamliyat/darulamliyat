@@ -102,22 +102,6 @@
       outline: none;
     }
     input:focus, select:focus { border-color: var(--emerald); }
-    details.server-settings {
-      margin-top: 12px;
-      background: var(--card2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-    }
-    details.server-settings summary {
-      cursor: pointer;
-      color: var(--muted);
-      font-size: 12.5px;
-      font-weight: 700;
-      user-select: none;
-      list-style: none;
-    }
-    details.server-settings[open] summary { margin-bottom: 10px; color: #cbd5e1; }
     .btn {
       border: none;
       border-radius: 10px;
@@ -289,11 +273,6 @@
           <label for="adminSecret" data-i18n="adminPasswordLabel">Admin Password (ADMIN_PANEL_SECRET)</label>
           <input id="adminSecret" type="password" dir="ltr" autocomplete="current-password" placeholder="Enter your admin password" data-i18n-placeholder="adminPasswordPlaceholder" />
         </div>
-        <details class="server-settings">
-          <summary data-i18n="serverSettings">Server Settings (Pre-configured)</summary>
-          <label for="supabaseUrl" data-i18n="supabaseUrlLabel">Supabase Project URL</label>
-          <input id="supabaseUrl" type="url" dir="ltr" class="notranslate" translate="no" placeholder="https://your-ref.supabase.co" />
-        </details>
         <div style="margin-top: 14px; display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
           <button id="loginBtn" type="submit" class="btn btn-primary" style="min-width:140px;" data-i18n="signIn">Sign In</button>
           <span id="loginStatus" class="status-msg" style="margin:0;"></span>
@@ -420,8 +399,7 @@
   </div>
 
   <script>
-    const DEFAULT_SUPABASE_URL = 'https://dfgtjydollljhijgtunq.supabase.co';
-    const URL_KEY = 'da_admin_supabase_url';
+    const SUPABASE_URL = 'https://dfgtjydollljhijgtunq.supabase.co';
     const SECRET_KEY = 'da_admin_secret_session';
     const LANG_KEY = 'da_admin_lang';
     const I18N = {
@@ -432,8 +410,6 @@
         signOut: 'Sign Out',
         adminPasswordLabel: 'Admin Password (ADMIN_PANEL_SECRET)',
         adminPasswordPlaceholder: 'Enter your admin password',
-        serverSettings: 'Server Settings (Pre-configured)',
-        supabaseUrlLabel: 'Supabase Project URL',
         signIn: 'Sign In',
         statActiveCodes: 'Active Codes',
         statTotalUses: 'Total Redemptions',
@@ -476,7 +452,7 @@
         loading: 'Loading...',
         generating: 'Generating...',
         codeCreated: 'Code created!',
-        missingCredentials: 'Enter Supabase URL and Admin Password.',
+        missingCredentials: 'Enter Admin Password.',
         copiedPrefix: 'Copied ',
         confirmDisableCode: 'Disable this code and revoke access on all linked devices?',
         confirmRevokeDevice: 'Revoke access for device ',
@@ -506,8 +482,6 @@
         signOut: 'سائن آؤٹ کریں',
         adminPasswordLabel: 'ایڈمن پاس ورڈ (ADMIN_PANEL_SECRET)',
         adminPasswordPlaceholder: 'اپنا ایڈمن پاس ورڈ درج کریں',
-        serverSettings: 'سرور سیٹنگز (پہلے سے ترتیب شدہ)',
-        supabaseUrlLabel: 'Supabase پروجیکٹ URL',
         signIn: 'سائن ان کریں',
         statActiveCodes: 'فعال کوڈز',
         statTotalUses: 'کل استعمال',
@@ -550,7 +524,7 @@
         loading: 'لوڈ ہو رہا ہے...',
         generating: 'کوڈ بنایا جا رہا ہے...',
         codeCreated: 'کوڈ بن گیا!',
-        missingCredentials: 'Supabase URL اور ایڈمن پاس ورڈ درج کریں۔',
+        missingCredentials: 'ایڈمن پاس ورڈ درج کریں۔',
         copiedPrefix: 'کاپی ہو گیا: ',
         confirmDisableCode: 'کیا آپ اس کوڈ کو بند کر کے تمام منسلک ڈیوائسز کی رسائی ختم کرنا چاہتے ہیں؟',
         confirmRevokeDevice: 'کیا آپ اس ڈیوائس کی رسائی ختم کرنا چاہتے ہیں: ',
@@ -618,10 +592,8 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       applyLanguage();
-      const savedUrl = localStorage.getItem(URL_KEY) || DEFAULT_SUPABASE_URL;
       const savedSecret = sessionStorage.getItem(SECRET_KEY) || '';
-      $('supabaseUrl').value = savedUrl;
-      if (savedUrl && savedSecret) {
+      if (savedSecret) {
         $('adminSecret').value = savedSecret;
         connectAdmin(true);
       }
@@ -698,11 +670,10 @@
     }
 
     async function callAdmin(payload) {
-      const baseUrl = ($('supabaseUrl').value.trim() || DEFAULT_SUPABASE_URL).replace(/\/+$/, '');
       const secret = $('adminSecret').value.trim();
-      if (!baseUrl || !secret) throw new Error(t('missingCredentials'));
+      if (!secret) throw new Error(t('missingCredentials'));
 
-      const res = await fetch(`${baseUrl}/functions/v1/admin-codes`, {
+      const res = await fetch(`${SUPABASE_URL}/functions/v1/admin-codes`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -723,8 +694,6 @@
       }
       try {
         await callAdmin({ action: 'ping' });
-        const cleanUrl = ($('supabaseUrl').value.trim() || DEFAULT_SUPABASE_URL).replace(/\/+$/, '');
-        localStorage.setItem(URL_KEY, cleanUrl);
         sessionStorage.setItem(SECRET_KEY, $('adminSecret').value.trim());
         $('loginCard').classList.add('hidden');
         $('dashboard').classList.remove('hidden');
