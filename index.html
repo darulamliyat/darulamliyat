@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#080d19" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://*.supabase.co;"
+  />
+  <title>Darul Amliyat — Student Access Admin</title>
+  <style>
+    :root {
+      --bg: #080d19;
+      --card: #111827;
+      --card2: #0b1120;
+      --border: #24324d;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #ef4444;
+      --indigo: #6366f1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #06281e 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 18px 14px 64px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    h1 { margin: 0; font-size: 21px; letter-spacing: 0.3px; }
+    .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .stat-label {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .stat-value {
+      font-size: 22px;
+      font-weight: 800;
+      margin-top: 4px;
+      color: #6ee7b7;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+    input, select {
+      width: 100%;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 15px;
+      min-height: 44px;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--emerald); }
+    details.server-settings {
+      margin-top: 12px;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    details.server-settings summary {
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      user-select: none;
+      list-style: none;
+    }
+    details.server-settings[open] summary { margin-bottom: 10px; color: #cbd5e1; }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      min-height: 44px;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--emerald); color: #032218; }
+    .btn-amber { background: var(--amber); color: #1e1202; }
+    .btn-whatsapp { background: #22c55e; color: #032218; }
+    .btn-danger { background: rgba(239,68,68,0.18); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4); }
+    .btn-ghost { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .b-emerald { background: rgba(16,185,129,0.16); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.35); }
+    .b-amber { background: rgba(245,158,11,0.16); color: #fcd34d; border: 1px solid rgba(245,158,11,0.35); }
+    .b-indigo { background: rgba(99,102,241,0.18); color: #a5b4fc; border: 1px solid rgba(99,102,241,0.35); }
+    .b-rose { background: rgba(239,68,68,0.18); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
+    .generated-box {
+      margin-top: 14px;
+      background: rgba(16,185,129,0.1);
+      border: 1px solid rgba(16,185,129,0.45);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .generated-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .code-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: #6ee7b7;
+    }
+    .table-wrap { overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      padding: 10px 8px;
+      border-bottom: 1px solid #1e293b;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; }
+    .actions-cell { display: flex; gap: 6px; flex-wrap: wrap; }
+    .status-msg { margin-top: 10px; font-size: 13px; min-height: 18px; }
+    .hidden { display: none !important; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+    .tabs .btn { flex: 1; }
+    .search-input { max-width: 300px; }
+
+    @media (max-width: 680px) {
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .search-input { max-width: 100%; }
+      .generated-box { flex-direction: column; align-items: stretch; }
+      .generated-actions .btn { flex: 1; }
+      table, thead, tbody, tr, td { display: block; width: 100%; }
+      thead { display: none; }
+      tbody tr {
+        background: var(--card2);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 12px;
+        margin-bottom: 12px;
+      }
+      tbody td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        border-bottom: 1px solid #172136;
+        padding: 8px 2px;
+        text-align: right;
+        word-break: break-word;
+      }
+      tbody td:last-child {
+        border-bottom: none;
+        padding-top: 10px;
+        display: block;
+      }
+      tbody td::before {
+        content: attr(data-label);
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        color: var(--muted);
+        text-align: left;
+        flex-shrink: 0;
+      }
+      tbody td:last-child::before { display: none; }
+      .actions-cell { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+      .actions-cell .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1>Darul Amliyat — Student Access Admin</h1>
+        <div class="sub">Generate Student Purchase Approval Codes, Free-Forever Student Passes &amp; manage devices.</div>
+      </div>
+      <button id="logoutBtn" type="button" class="btn btn-ghost hidden">Lock Panel</button>
+    </div>
+
+    <!-- LOGIN CARD -->
+    <div id="loginCard" class="card">
+      <form id="loginForm" autocomplete="on">
+        <div>
+          <label for="adminSecret">Admin Password (ADMIN_PANEL_SECRET)</label>
+          <input id="adminSecret" type="password" autocomplete="current-password" placeholder="Enter your admin password" />
+        </div>
+        <details class="server-settings">
+          <summary>Server Settings (Pre-configured)</summary>
+          <label for="supabaseUrl">Supabase Project URL</label>
+          <input id="supabaseUrl" type="url" placeholder="https://your-ref.supabase.co" />
+        </details>
+        <div style="margin-top: 14px; display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+          <button id="loginBtn" type="submit" class="btn btn-primary" style="min-width:140px;">Sign In</button>
+          <span id="loginStatus" class="status-msg" style="margin:0;"></span>
+        </div>
+      </form>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="dashboard" class="hidden">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Active Codes</div>
+          <div id="statActiveCodes" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Redemptions</div>
+          <div id="statTotalUses" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Approved Devices</div>
+          <div id="statApprovedDevices" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Active Passes</div>
+          <div id="statActivePasses" class="stat-value">0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 12px; font-size:17px;">Generate Student Code</h2>
+        <div class="grid">
+          <div>
+            <label for="codeType">Code Type</label>
+            <select id="codeType">
+              <option value="pay_gate">Student Purchase Approval (Unlock 1M/6M/12M Plans)</option>
+              <option value="free_forever">Free Forever Student Pass (No Payment Needed)</option>
+              <option value="timed_free">Timed Free Access (N Days)</option>
+            </select>
+          </div>
+          <div>
+            <label for="studentLabel">Student Name / Batch Note (Optional)</label>
+            <input id="studentLabel" type="text" placeholder="e.g. Tariq Mahmood - Batch 5" />
+          </div>
+          <div>
+            <label for="maxUses">Max Devices Allowed</label>
+            <input id="maxUses" type="number" min="1" max="1000" value="1" />
+          </div>
+          <div id="durationDaysWrap" class="hidden">
+            <label for="durationDays">Access Duration (Days)</label>
+            <input id="durationDays" type="number" min="1" max="3650" value="30" />
+          </div>
+          <div>
+            <label for="customCode">Custom Code (Leave blank for random)</label>
+            <input id="customCode" type="text" placeholder="e.g. DA-STUDENT-01" />
+          </div>
+        </div>
+        <div style="margin-top:14px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <button id="createBtn" type="button" class="btn btn-primary">Generate Code</button>
+          <button id="refreshBtn" type="button" class="btn btn-ghost">Refresh Lists</button>
+          <span id="actionStatus" class="status-msg" style="margin:0;"></span>
+        </div>
+
+        <div id="generatedBox" class="generated-box hidden">
+          <div>
+            <div style="font-size:11px; color:#a7f3d0; font-weight:700; text-transform:uppercase;">Generated Code</div>
+            <div id="generatedCodeText" class="code-text"></div>
+          </div>
+          <div class="generated-actions">
+            <button id="copyGeneratedBtn" type="button" class="btn btn-amber">Copy Code</button>
+            <a id="shareWhatsappBtn" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button id="tabCodesBtn" type="button" class="btn btn-primary">Student Codes</button>
+        <button id="tabDevicesBtn" type="button" class="btn btn-ghost">Student Devices</button>
+      </div>
+
+      <div id="codesSection" class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <h2 style="margin:0; font-size:17px;">Issued Codes</h2>
+          <input id="codeSearch" class="search-input" type="search" placeholder="Search code or student name..." />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Type</th>
+                <th>Student / Note</th>
+                <th>Uses</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="codesBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="devicesSection" class="card hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <h2 style="margin:0; font-size:17px;">Registered Devices</h2>
+          <input id="deviceSearch" class="search-input" type="search" placeholder="Search device ID or code..." />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Device ID</th>
+                <th>Status</th>
+                <th>Source / Code</th>
+                <th>Purchase Approved</th>
+                <th>Last Seen</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="devicesBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_SUPABASE_URL = 'https://dfgtjydollljhijgtunq.supabase.co';
+    const URL_KEY = 'da_admin_supabase_url';
+    const SECRET_KEY = 'da_admin_secret_session';
+    let state = { codes: [], devices: [] };
+    let activeTab = 'codes';
+    let searchTimer = null;
+
+    function $(id) { return document.getElementById(id); }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedUrl = localStorage.getItem(URL_KEY) || DEFAULT_SUPABASE_URL;
+      const savedSecret = sessionStorage.getItem(SECRET_KEY) || '';
+      $('supabaseUrl').value = savedUrl;
+      if (savedUrl && savedSecret) {
+        $('adminSecret').value = savedSecret;
+        connectAdmin(true);
+      }
+
+      $('loginForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        connectAdmin(false);
+      });
+      $('logoutBtn').addEventListener('click', logout);
+      $('codeType').addEventListener('change', onCodeTypeChange);
+      $('createBtn').addEventListener('click', createCode);
+      $('refreshBtn').addEventListener('click', () => loadData(getActiveSearchQuery()));
+      $('copyGeneratedBtn').addEventListener('click', copyGenerated);
+      $('tabCodesBtn').addEventListener('click', () => switchTab('codes'));
+      $('tabDevicesBtn').addEventListener('click', () => switchTab('devices'));
+
+      $('codeSearch').addEventListener('input', () => scheduleServerSearch('codes'));
+      $('deviceSearch').addEventListener('input', () => scheduleServerSearch('devices'));
+
+      // Delegated click handlers (zero inline onclick XSS vectors)
+      $('codesBody').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action="toggle_code"]');
+        if (!btn) return;
+        const id = btn.dataset.id;
+        const isActive = btn.dataset.nextActive === 'true';
+        if (!isActive && !window.confirm('Disable this code and revoke access on all linked devices?')) {
+          return;
+        }
+        toggleCode(id, isActive);
+      });
+
+      $('devicesBody').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action="update_device"]');
+        if (!btn) return;
+        const deviceId = btn.dataset.deviceId;
+        const mode = btn.dataset.mode;
+        if (mode === 'revoke' && !window.confirm(`Revoke access for device ${deviceId}?`)) {
+          return;
+        }
+        updateDevice(deviceId, mode);
+      });
+    });
+
+    function getActiveSearchQuery() {
+      const raw = activeTab === 'codes' ? $('codeSearch').value : $('deviceSearch').value;
+      return raw.trim();
+    }
+
+    function scheduleServerSearch(tab) {
+      if (tab === 'codes') renderCodes();
+      else renderDevices();
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        loadData(getActiveSearchQuery());
+      }, 350);
+    }
+
+    function onCodeTypeChange() {
+      const t = $('codeType').value;
+      $('durationDaysWrap').classList.toggle('hidden', t !== 'timed_free');
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      const showCodes = tab === 'codes';
+      $('codesSection').classList.toggle('hidden', !showCodes);
+      $('devicesSection').classList.toggle('hidden', showCodes);
+      $('tabCodesBtn').className = showCodes ? 'btn btn-primary' : 'btn btn-ghost';
+      $('tabDevicesBtn').className = !showCodes ? 'btn btn-primary' : 'btn btn-ghost';
+    }
+
+    async function callAdmin(payload) {
+      const baseUrl = ($('supabaseUrl').value.trim() || DEFAULT_SUPABASE_URL).replace(/\/+$/, '');
+      const secret = $('adminSecret').value.trim();
+      if (!baseUrl || !secret) throw new Error('Enter Supabase URL and Admin Password.');
+
+      const res = await fetch(`${baseUrl}/functions/v1/admin-codes`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-secret': secret,
+        },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
+      return data;
+    }
+
+    async function connectAdmin(silent = false) {
+      const status = $('loginStatus');
+      if (!silent) {
+        status.style.color = '#94a3b8';
+        status.textContent = 'Connecting...';
+      }
+      try {
+        await callAdmin({ action: 'ping' });
+        const cleanUrl = ($('supabaseUrl').value.trim() || DEFAULT_SUPABASE_URL).replace(/\/+$/, '');
+        localStorage.setItem(URL_KEY, cleanUrl);
+        sessionStorage.setItem(SECRET_KEY, $('adminSecret').value.trim());
+        $('loginCard').classList.add('hidden');
+        $('dashboard').classList.remove('hidden');
+        $('logoutBtn').classList.remove('hidden');
+        status.textContent = '';
+        await loadData();
+      } catch (err) {
+        status.style.color = '#fca5a5';
+        status.textContent = err.message;
+      }
+    }
+
+    function logout() {
+      sessionStorage.removeItem(SECRET_KEY);
+      $('adminSecret').value = '';
+      $('dashboard').classList.add('hidden');
+      $('logoutBtn').classList.add('hidden');
+      $('loginCard').classList.remove('hidden');
+    }
+
+    async function loadData(search = '') {
+      const status = $('actionStatus');
+      status.style.color = '#94a3b8';
+      status.textContent = 'Loading...';
+      try {
+        const data = await callAdmin({ action: 'list', search });
+        state.codes = data.codes || [];
+        state.devices = data.devices || [];
+        if (!search) updateStats();
+        renderCodes();
+        renderDevices();
+        status.textContent = '';
+      } catch (err) {
+        status.style.color = '#fca5a5';
+        status.textContent = err.message;
+      }
+    }
+
+    function updateStats() {
+      const activeCodes = state.codes.filter((c) => c.is_active).length;
+      const totalUses = state.codes.reduce((sum, c) => sum + (Number(c.uses_count) || 0), 0);
+      const approvedDevices = state.devices.filter((d) => d.is_purchase_approved).length;
+      const activePasses = state.devices.filter(
+        (d) =>
+          (d.entitlement_status === 'student' || d.entitlement_status === 'paid') &&
+          (!d.entitlement_expires_at || Date.parse(d.entitlement_expires_at) > Date.now()),
+      ).length;
+
+      $('statActiveCodes').textContent = String(activeCodes);
+      $('statTotalUses').textContent = String(totalUses);
+      $('statApprovedDevices').textContent = String(approvedDevices);
+      $('statActivePasses').textContent = String(activePasses);
+    }
+
+    async function createCode() {
+      const status = $('actionStatus');
+      const btn = $('createBtn');
+      btn.disabled = true;
+      status.style.color = '#94a3b8';
+      status.textContent = 'Generating...';
+      try {
+        const codeType = $('codeType').value;
+        const payload = {
+          action: 'create',
+          codeType,
+          studentLabel: $('studentLabel').value.trim(),
+          maxUses: Number($('maxUses').value) || 1,
+          customCode: $('customCode').value.trim(),
+          durationDays: codeType === 'timed_free' ? (Number($('durationDays').value) || 30) : null,
+        };
+        const res = await callAdmin(payload);
+        if (res.code?.code) {
+          const generated = res.code.code;
+          $('generatedCodeText').textContent = generated;
+          const waMsg = encodeURIComponent(
+            `Assalamu Alaikum,\nYour Darul Amliyat Student Code is: *${generated}*\n\nOpen the Darul Amliyat app, enter this code in the Student Code box, and tap Apply.`,
+          );
+          $('shareWhatsappBtn').href = `https://wa.me/?text=${waMsg}`;
+          $('generatedBox').classList.remove('hidden');
+          $('customCode').value = '';
+          $('studentLabel').value = '';
+        }
+        status.style.color = '#6ee7b7';
+        status.textContent = 'Code created!';
+        await loadData(getActiveSearchQuery());
+      } catch (err) {
+        status.style.color = '#fca5a5';
+        status.textContent = err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function copyGenerated() {
+      const code = $('generatedCodeText').textContent;
+      if (!code) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(code);
+        } else {
+          throw new Error('Clipboard API unavailable');
+        }
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = code;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      $('actionStatus').style.color = '#6ee7b7';
+      $('actionStatus').textContent = `Copied ${code}`;
+    }
+
+    async function toggleCode(id, isActive) {
+      try {
+        await callAdmin({ action: 'toggle_code', id, isActive, revokeLinkedDevices: !isActive });
+        await loadData(getActiveSearchQuery());
+      } catch (err) {
+        window.alert(err.message);
+      }
+    }
+
+    async function updateDevice(deviceId, mode) {
+      try {
+        await callAdmin({ action: 'update_device', deviceId, mode });
+        await loadData(getActiveSearchQuery());
+      } catch (err) {
+        window.alert(err.message);
+      }
+    }
+
+    function esc(str) {
+      return String(str ?? '').replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function renderCodes() {
+      const q = $('codeSearch').value.trim().toLowerCase();
+      const rows = state.codes.filter((c) =>
+        !q || c.code.toLowerCase().includes(q) || (c.student_label || '').toLowerCase().includes(q)
+      );
+      $('codesBody').innerHTML = rows.map((c) => {
+        const typeBadge = c.code_type === 'free_forever'
+          ? '<span class="badge b-emerald">Free Forever</span>'
+          : c.code_type === 'timed_free'
+            ? `<span class="badge b-indigo">${c.duration_days || 30}d Free</span>`
+            : '<span class="badge b-amber">Purchase Gate</span>';
+        const statusBadge = c.is_active
+          ? '<span class="badge b-emerald">Active</span>'
+          : '<span class="badge b-rose">Disabled</span>';
+        return `
+          <tr>
+            <td data-label="Code"><strong>${esc(c.code)}</strong></td>
+            <td data-label="Type">${typeBadge}</td>
+            <td data-label="Student">${esc(c.student_label || '—')}</td>
+            <td data-label="Uses">${esc(c.uses_count)} / ${esc(c.max_uses)}</td>
+            <td data-label="Status">${statusBadge}</td>
+            <td>
+              <div class="actions-cell">
+                ${c.is_active
+                  ? `<button type="button" class="btn btn-danger" data-action="toggle_code" data-id="${esc(c.id)}" data-next-active="false">Disable &amp; Revoke</button>`
+                  : `<button type="button" class="btn btn-ghost" data-action="toggle_code" data-id="${esc(c.id)}" data-next-active="true">Re-enable</button>`}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('') || '<tr><td colspan="6" style="color:#94a3b8;">No student codes found.</td></tr>';
+    }
+
+    function renderDevices() {
+      const q = $('deviceSearch').value.trim().toLowerCase();
+      const rows = state.devices.filter((d) =>
+        !q || d.device_id.toLowerCase().includes(q) || (d.student_code || '').toLowerCase().includes(q)
+      );
+      $('devicesBody').innerHTML = rows.map((d) => {
+        const st = d.entitlement_status === 'student' || d.entitlement_status === 'paid'
+          ? `<span class="badge b-emerald">${esc(d.entitlement_status)}</span>`
+          : d.entitlement_status === 'revoked'
+            ? '<span class="badge b-rose">revoked</span>'
+            : '<span class="badge b-indigo">free</span>';
+        const seen = d.last_seen_at ? new Date(d.last_seen_at).toLocaleString() : '—';
+        return `
+          <tr>
+            <td data-label="Device ID" style="font-family:monospace; font-size:12px;">${esc(d.device_id)}</td>
+            <td data-label="Status">${st}</td>
+            <td data-label="Source">${esc(d.entitlement_source)}${d.student_code ? ` (${esc(d.student_code)})` : ''}</td>
+            <td data-label="Approved">${d.is_purchase_approved ? '<span class="badge b-emerald">Yes</span>' : '<span class="badge b-rose">No</span>'}</td>
+            <td data-label="Last Seen" style="font-size:12px; color:#94a3b8;">${esc(seen)}</td>
+            <td>
+              <div class="actions-cell">
+                <button type="button" class="btn btn-primary" data-action="update_device" data-device-id="${esc(d.device_id)}" data-mode="free_forever">Free Forever</button>
+                <button type="button" class="btn btn-amber" data-action="update_device" data-device-id="${esc(d.device_id)}" data-mode="approve_purchase">Approve Pay</button>
+                <button type="button" class="btn btn-danger" data-action="update_device" data-device-id="${esc(d.device_id)}" data-mode="revoke">Revoke</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('') || '<tr><td colspan="6" style="color:#94a3b8;">No devices found.</td></tr>';
+    }
+  </script>
+</body>
+</html>
