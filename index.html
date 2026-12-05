@@ -199,18 +199,6 @@
     [dir="rtl"] th, [dir="rtl"] td { text-align: right; }
     .status-msg { margin-top: 10px; font-size: 13px; min-height: 18px; }
     .hidden { display: none !important; }
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      clip-path: inset(50%);
-      white-space: nowrap;
-      border: 0;
-    }
     .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
     .tabs .btn { flex: 1; }
     .search-input { max-width: 300px; }
@@ -280,22 +268,24 @@
 
     <!-- LOGIN CARD -->
     <div id="loginCard" class="card">
-      <form id="loginForm" autocomplete="on">
-        <div class="sr-only">
-          <label for="adminUsername">Username</label>
-          <input
-            id="adminUsername"
-            type="text"
-            name="username"
-            value="darul-amliyat-admin"
-            autocomplete="username"
-            tabindex="-1"
-            aria-hidden="true"
-          />
-        </div>
-        <div>
-          <label for="adminSecret" data-i18n="adminPasswordLabel">ایڈمن پاس ورڈ</label>
-          <input id="adminSecret" name="password" type="password" dir="ltr" autocomplete="current-password" placeholder="اپنا ایڈمن پاس ورڈ درج کریں" data-i18n-placeholder="adminPasswordPlaceholder" />
+      <form id="loginForm" method="post" action="#dashboard" autocomplete="on">
+        <div class="grid">
+          <div>
+            <label for="adminUsername" data-i18n="adminUsernameLabel">ایڈمن اکاؤنٹ</label>
+            <input
+              id="adminUsername"
+              type="text"
+              name="username"
+              dir="ltr"
+              value="darul-amliyat-admin"
+              autocomplete="username"
+              required
+            />
+          </div>
+          <div>
+            <label for="adminSecret" data-i18n="adminPasswordLabel">ایڈمن پاس ورڈ</label>
+            <input id="adminSecret" name="password" type="password" dir="ltr" autocomplete="current-password" required placeholder="اپنا ایڈمن پاس ورڈ درج کریں" data-i18n-placeholder="adminPasswordPlaceholder" />
+          </div>
         </div>
         <div style="margin-top: 14px; display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
           <button id="loginBtn" type="submit" class="btn btn-primary" style="min-width:140px;" data-i18n="signIn">سائن ان کریں</button>
@@ -432,6 +422,7 @@
         title: 'Darul Amliyat — Student Access Admin',
         subtitle: 'Generate Student Purchase Approval Codes, Free-Forever Student Passes & manage devices.',
         signOut: 'Sign Out',
+        adminUsernameLabel: 'Admin Account',
         adminPasswordLabel: 'Admin Password',
         adminPasswordPlaceholder: 'Enter your admin password',
         signIn: 'Sign In',
@@ -514,6 +505,7 @@
         title: 'دارالعملیات — اسٹوڈنٹ ایکسیس ایڈمن',
         subtitle: 'اسٹوڈنٹ خریداری منظوری کوڈز، ہمیشہ مفت اسٹوڈنٹ پاسز بنائیں اور ڈیوائسز کا انتظام کریں۔',
         signOut: 'سائن آؤٹ کریں',
+        adminUsernameLabel: 'ایڈمن اکاؤنٹ',
         adminPasswordLabel: 'ایڈمن پاس ورڈ',
         adminPasswordPlaceholder: 'اپنا ایڈمن پاس ورڈ درج کریں',
         signIn: 'سائن ان کریں',
@@ -753,19 +745,25 @@
       }
       try {
         await callAdmin({ action: 'ping' });
-        sessionStorage.setItem(SECRET_KEY, $('adminSecret').value.trim());
+        const secret = $('adminSecret').value.trim();
+        const username = ($('adminUsername')?.value || '').trim() || 'darul-amliyat-admin';
+        sessionStorage.setItem(SECRET_KEY, secret);
+        if (!silent && typeof window.PasswordCredential === 'function' && navigator.credentials && typeof navigator.credentials.store === 'function') {
+          try {
+            const cred = new window.PasswordCredential({
+              id: username,
+              name: 'Darul Amliyat Admin',
+              password: secret,
+            });
+            await navigator.credentials.store(cred);
+          } catch {}
+        }
         // Signal successful SPA auth to Safari/Firefox/Chromium password managers
         $('loginCard').classList.add('hidden');
         $('dashboard').classList.remove('hidden');
         $('logoutBtn').classList.remove('hidden');
         if (window.location.hash !== '#dashboard') {
           try { window.history.pushState({}, '', '#dashboard'); } catch {}
-        }
-        if (!silent && typeof window.PasswordCredential === 'function' && navigator.credentials && typeof navigator.credentials.store === 'function') {
-          try {
-            const cred = new window.PasswordCredential($('loginForm'));
-            await navigator.credentials.store(cred);
-          } catch {}
         }
         status.textContent = '';
         await loadData();
@@ -786,6 +784,7 @@
     function logout() {
       sessionStorage.removeItem(SECRET_KEY);
       state = { codes: [], devices: [] };
+      if ($('adminUsername')) $('adminUsername').value = 'darul-amliyat-admin';
       $('adminSecret').value = '';
       $('codeSearch').value = '';
       $('deviceSearch').value = '';
